@@ -1,0 +1,12 @@
+{
+  "name": "crisis-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Crisis Manager simulation engine — pure TypeScript, zero framework dependencies.",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,33 @@
+# PROMPTS.md — Milestone 01 — The Crisis Engine
+
+Prompts used up to this stage of **Crisis Command**. This milestone the pure engine: data, rules, pricing and scoring. The list grows with each milestone; `05-final/PROMPTS.md` has the complete set.
+
+## Prompt 1 — Scoping the problem before building anything
+
+This is the very first message I sent. I deliberately didn't ask for code here — I wanted the AI to actually understand what an organiser goes through before we started adding features:
+
+> So, I'm working on this crisis management and festival planner project. The idea is to make something that can actually help people organise events and deal with unexpected situations.
+>
+> I'm not entirely sure how to structure the application yet. I don't want to start adding random features just because they sound good.
+>
+> First, understand the problem we're trying to solve. Think about someone organising a festival, the kind of challenges they might face, and what could go wrong during the event.
+>
+> Based on that, suggest a practical application structure. Explain why each feature is needed rather than just giving me a list. Also, don't introduce AI features unless there's an actual reason to use AI.
+
+## Prompt 2 — The concrete brief for the hackathon rules
+
+Once the structure made sense to me, I gave it the real constraints from the Klymb problem statement (5,000 attendees / 50 volunteers / 10 venues / 30 events / ₹5 lakh, the three interruptions in order, and the 100-point rubric):
+
+> Okay, so here are the actual rules of the hackathon I'm building this for. A college festival: 5,000 attendees, 50 volunteers, 10 venues, 30 events, ₹5,00,000 budget. During the three days, three things go wrong one after another — first the headline speaker cancels, then safety inspectors close two venues, then the anchor sponsor cuts funding by 30% (so the budget drops to ₹3,50,000).
+>
+> I want the app to walk the user through these one at a time. Each interruption should have real options with real price tags — not vague "you handled it" screens. And the last one, the budget cut, should be hands-on: the user goes through the 30 activities and decides keep / scale down / cut for each one, with a live running total so they can see exactly where they stand.
+>
+> At the end, score the plan against the official rubric — completed events (30 pts), budget efficiency (20), resource allocation (20), adapting to disruptions (20), consistency (10) — and actually explain the score, don't just show a number. A chronological decision trail would help too, so every rupee moved is visible.
+>
+> One thing I care about: the numbers have to be honest. If someone replaces the headliner with a cheaper act, the spend should change by exactly that amount. Don't round anything off or quietly adjust a number just to make the plan look better than it really is.
+
+## Prompt 5 — Data & fairness constraints (self-imposed)
+
+This one I wrote to myself as a spec before tuning the numbers, so the simulation stays honest:
+
+> The 30 baseline activity costs must sum to exactly ₹5,00,000 so Case B's budget arithmetic (the official 30% problem) stays honest: the ₹85,000 headliner is replaced by a ₹7,000 student mega-showcase (−₹78,000), two affected workshops merge (net +₹400 after ₹3,600 relocation logistics), and the recommended budget surgery cuts every nice-to-have (P3) activity — landing at ₹3,42,400 against the ₹3,50,000 ceiling, i.e. 97.8% utilization with ₹7,600 headroom and zero overspend. Venue moves cost ₹1,200 each in logistics; merges combine into the larger fee and save the smaller one net of ₹1,000. No event may run in a closed venue; the locked plan must not exceed the reduced budget ceiling. Every rupee movement must be visible in the ops log.
